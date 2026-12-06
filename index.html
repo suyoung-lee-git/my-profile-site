@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="이수영 - 프로젝트 개발자, KB-DAM 운영 리더" />
+  <title>이수영 | 프로젝트 개발자</title>
+
+  <!-- Pretendard 폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard', 'sans-serif'] },
+          colors: {
+            ink: '#1d1d1f',      // 기본 텍스트
+            mist: '#f5f5f7',     // 밝은 회색 섹션 배경
+            accent: '#0071e3',   // 포인트 파란색
+            'accent-dark': '#2997ff', // 어두운 배경용 파란색
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-white text-ink font-sans antialiased dark:bg-black dark:text-mist transition-colors duration-300">
+
+  <!-- ============ Header + 네비게이션 ============ -->
+  <header id="header" class="fixed inset-x-0 top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-black/80 transition-shadow duration-300">
+    <nav class="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="text-3xl font-bold tracking-tight text-ink dark:text-mist">
+        이수영
+      </a>
+
+      <!-- 데스크톱 메뉴 -->
+      <ul class="hidden md:flex items-center gap-8 text-lg font-medium md:ml-auto md:mr-8">
+        <li><a href="#home" class="nav-link">홈</a></li>
+        <li><a href="#about" class="nav-link">소개</a></li>
+        <li><a href="#skills" class="nav-link">기술</a></li>
+        <li><a href="#projects" class="nav-link">프로젝트</a></li>
+        <li><a href="#contact" class="nav-link">연락처</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <!-- 다크모드 토글 -->
+        <button id="theme-toggle" type="button" aria-label="다크모드 전환"
+          class="p-2 rounded-full hover:bg-mist dark:hover:bg-zinc-800 transition-colors">
+          <span class="dark:hidden">🌙</span>
+          <span class="hidden dark:inline">☀️</span>
+        </button>
+
+        <!-- 모바일 햄버거 버튼 -->
+        <button id="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"
+          class="md:hidden p-2 rounded-full hover:bg-mist dark:hover:bg-zinc-800">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 모바일 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-black/95">
+      <ul class="flex flex-col px-6 py-4 gap-3 text-base font-medium">
+        <li><a href="#home" class="nav-link block py-2">홈</a></li>
+        <li><a href="#about" class="nav-link block py-2">소개</a></li>
+        <li><a href="#skills" class="nav-link block py-2">기술</a></li>
+        <li><a href="#projects" class="nav-link block py-2">프로젝트</a></li>
+        <li><a href="#contact" class="nav-link block py-2">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Hero (흰 배경, 가운데 정렬) ============ -->
+    <section id="home" class="pt-36 pb-24 bg-white dark:bg-black text-center">
+      <div class="mx-auto max-w-4xl px-6 fade-in">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium bg-mist text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Open to Collaboration
+        </span>
+
+        <h1 class="mt-8 text-6xl sm:text-7xl font-bold tracking-tight">이수영</h1>
+        <p class="mt-4 text-2xl sm:text-3xl font-semibold">프로젝트 개발자</p>
+        <p class="mt-3 text-lg text-zinc-500 dark:text-zinc-400">KB-DAM을 운영하고 있는 리더입니다.</p>
+
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a href="#projects" class="px-7 py-3 rounded-full text-base font-medium text-white bg-accent hover:bg-blue-700 transition-colors">
+            프로젝트 보기
+          </a>
+          <a href="#contact" class="px-7 py-3 rounded-full text-base font-medium text-accent border border-accent hover:bg-accent hover:text-white dark:text-accent-dark dark:border-accent-dark dark:hover:bg-accent-dark dark:hover:text-black transition-colors">
+            연락하기
+          </a>
+        </div>
+
+        <!-- 아바타 -->
+        <div class="mt-16 mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-ink dark:bg-mist flex items-center justify-center shadow-[0_20px_60px_rgba(0,0,0,0.15)]">
+          <span class="text-6xl font-bold text-white dark:text-ink tracking-tight">SY</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ About (밝은 회색 배경) ============ -->
+    <section id="about" class="py-24 bg-mist dark:bg-zinc-950">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="fade-in text-center">
+          <p class="text-base font-semibold text-accent dark:text-accent-dark">About</p>
+          <h2 class="mt-2 text-4xl sm:text-5xl font-bold tracking-tight">소개</h2>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+          <div class="fade-in card p-8">
+            <div class="w-12 h-12 rounded-2xl bg-mist dark:bg-zinc-800 flex items-center justify-center text-2xl">🧑‍💻</div>
+            <h3 class="mt-6 font-semibold text-xl">역할</h3>
+            <p class="mt-2 text-zinc-500 dark:text-zinc-400 leading-relaxed">프로젝트 개발자</p>
+          </div>
+          <div class="fade-in card p-8">
+            <div class="w-12 h-12 rounded-2xl bg-mist dark:bg-zinc-800 flex items-center justify-center text-2xl">🧭</div>
+            <h3 class="mt-6 font-semibold text-xl">리더십</h3>
+            <p class="mt-2 text-zinc-500 dark:text-zinc-400 leading-relaxed">KB-DAM 운영을 이끄는 리더로서 팀과 시스템을 함께 성장시킵니다.</p>
+          </div>
+          <div class="fade-in card p-8">
+            <div class="w-12 h-12 rounded-2xl bg-mist dark:bg-zinc-800 flex items-center justify-center text-2xl">🎯</div>
+            <h3 class="mt-6 font-semibold text-xl">목표</h3>
+            <p class="mt-2 text-zinc-500 dark:text-zinc-400 leading-relaxed">안정적이고 실용적인 시스템을 만드는 것이 목표입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Skills (검정 배경, 참고 사이트의 어두운 섹션) ============ -->
+    <section id="skills" class="py-24 bg-black text-white">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="fade-in text-center">
+          <p class="text-base font-semibold text-accent-dark">Tech Stack</p>
+          <h2 class="mt-2 text-4xl sm:text-5xl font-bold tracking-tight">기술 스택</h2>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+          <!-- 숙련도 값(%)은 data-level 로 지정 -->
+          <div class="fade-in rounded-3xl bg-zinc-900 p-8 shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-2xl">Python</h3>
+              <span class="text-3xl">🐍</span>
+            </div>
+            <p class="mt-2 text-zinc-400">데이터 처리, 자동화, 백엔드 개발</p>
+            <div class="mt-8 h-2 rounded-full bg-zinc-700 overflow-hidden">
+              <div class="skill-bar h-full rounded-full bg-accent-dark" data-level="80"></div>
+            </div>
+          </div>
+
+          <div class="fade-in rounded-3xl bg-zinc-900 p-8 shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-2xl">JAVA</h3>
+              <span class="text-3xl">☕</span>
+            </div>
+            <p class="mt-2 text-zinc-400">엔터프라이즈 애플리케이션, 서버 개발</p>
+            <div class="mt-8 h-2 rounded-full bg-zinc-700 overflow-hidden">
+              <div class="skill-bar h-full rounded-full bg-accent-dark" data-level="85"></div>
+            </div>
+          </div>
+
+          <div class="fade-in rounded-3xl bg-zinc-900 p-8 shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-2xl">Database</h3>
+              <span class="text-3xl">🗄️</span>
+            </div>
+            <p class="mt-2 text-zinc-400">데이터 모델링, 쿼리 설계 및 최적화</p>
+            <div class="mt-8 h-2 rounded-full bg-zinc-700 overflow-hidden">
+              <div class="skill-bar h-full rounded-full bg-accent-dark" data-level="75"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Projects (카드 3개, 흰 배경) ============ -->
+    <section id="projects" class="py-24 bg-white dark:bg-black">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="fade-in text-center">
+          <p class="text-base font-semibold text-accent dark:text-accent-dark">Projects</p>
+          <h2 class="mt-2 text-4xl sm:text-5xl font-bold tracking-tight">프로젝트 / 포트폴리오</h2>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 카드 1: KB-DAM -->
+          <article class="fade-in card project-card overflow-hidden flex flex-col">
+            <div class="project-thumb h-48 bg-accent flex items-center justify-center text-white text-4xl font-bold tracking-tight">KB-DAM</div>
+            <div class="p-7 flex flex-col flex-1">
+              <span class="inline-block w-fit px-3 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">운영 중</span>
+              <h3 class="mt-4 font-semibold text-xl">KB-DAM 운영</h3>
+              <p class="mt-2 text-zinc-500 dark:text-zinc-400 leading-relaxed flex-1">KB-DAM 시스템을 운영하며 팀을 이끌고 있습니다.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="tag">Java</span><span class="tag">DB</span><span class="tag">Python</span>
+              </div>
+              <!-- TODO: 실제 링크가 있다면 href 를 수정하세요 -->
+              <a href="#contact" class="mt-6 text-base font-medium text-accent dark:text-accent-dark hover:underline">자세히 보기 →</a>
+            </div>
+          </article>
+
+          <!-- 카드 2: 샘플 (수정 필요) -->
+          <article class="fade-in card project-card overflow-hidden flex flex-col">
+            <div class="project-thumb h-48 bg-zinc-800 flex items-center justify-center text-5xl">📊</div>
+            <div class="p-7 flex flex-col flex-1">
+              <h3 class="font-semibold text-xl">프로젝트 2</h3>
+              <!-- TODO: 프로젝트 설명을 입력하세요 -->
+              <p class="mt-2 text-zinc-500 dark:text-zinc-400 leading-relaxed flex-1">프로젝트 설명을 여기에 입력하세요.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="tag">Python</span><span class="tag">DB</span>
+              </div>
+              <a href="#contact" class="mt-6 text-base font-medium text-accent dark:text-accent-dark hover:underline">자세히 보기 →</a>
+            </div>
+          </article>
+
+          <!-- 카드 3: 샘플 (수정 필요) -->
+          <article class="fade-in card project-card overflow-hidden flex flex-col">
+            <div class="project-thumb h-48 bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-5xl">🚀</div>
+            <div class="p-7 flex flex-col flex-1">
+              <h3 class="font-semibold text-xl">프로젝트 3</h3>
+              <!-- TODO: 프로젝트 설명을 입력하세요 -->
+              <p class="mt-2 text-zinc-500 dark:text-zinc-400 leading-relaxed flex-1">프로젝트 설명을 여기에 입력하세요.</p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="tag">Java</span>
+              </div>
+              <a href="#contact" class="mt-6 text-base font-medium text-accent dark:text-accent-dark hover:underline">자세히 보기 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact (밝은 회색 배경) ============ -->
+    <section id="contact" class="py-24 bg-mist dark:bg-zinc-950">
+      <div class="mx-auto max-w-3xl px-6 text-center">
+        <div class="fade-in">
+          <p class="text-base font-semibold text-accent dark:text-accent-dark">Contact</p>
+          <h2 class="mt-2 text-4xl sm:text-5xl font-bold tracking-tight">연락처</h2>
+          <p class="mt-4 text-lg text-zinc-500 dark:text-zinc-400">협업이나 문의는 아래 이메일로 연락주세요.</p>
+
+          <div class="mt-10 card p-10 inline-flex flex-col sm:flex-row items-center gap-6">
+            <span class="text-lg font-semibold break-all" id="email">sooyoung.lee@kbfg.com</span>
+            <div class="flex gap-6">
+              <a href="mailto:sooyoung.lee@kbfg.com" class="px-6 py-2.5 rounded-full font-medium text-white bg-accent hover:bg-blue-700 transition-colors">메일 보내기</a>
+              <button id="copy-email" type="button" class="px-6 py-2.5 rounded-full font-medium text-accent border border-accent hover:bg-accent hover:text-white dark:text-accent-dark dark:border-accent-dark transition-colors">이메일 복사</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="py-16 md:py-20 bg-mist dark:bg-black border-t border-zinc-200 dark:border-zinc-800">
+    <p class="text-center text-sm text-zinc-500 dark:text-zinc-400">© 2026 이수영. All rights reserved.</p>
+  </footer>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-full bg-ink text-white text-sm shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    이메일이 복사되었습니다.
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

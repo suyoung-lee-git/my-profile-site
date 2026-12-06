@@ -1,0 +1,101 @@
+/* Tailwind로 처리하기 어려운 보조 스타일 (CDN은 @apply를 처리하지 않으므로 일반 CSS로 작성) */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem; /* 고정 헤더 높이만큼 앵커 위치 보정 */
+}
+
+/* 카드: 흰색 바탕 + 넓고 부드러운 그림자 (참고 사이트 스타일) */
+.card {
+  border-radius: 1.5rem;
+  background-color: #ffffff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.4s ease, background-color 0.3s ease;
+}
+.card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+.dark .card {
+  background-color: #18181b; /* zinc-900 */
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* 기술 태그 */
+.tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: #f5f5f7;
+  color: #424245;
+}
+.dark .tag {
+  background-color: #27272a; /* zinc-800 */
+  color: #d4d4d8;
+}
+
+/* 현재 섹션 네비게이션 하이라이트 */
+.nav-link {
+  color: #1d1d1f;
+  transition: color 0.2s ease;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #0071e3;
+}
+.dark .nav-link {
+  color: #f5f5f7;
+}
+.dark .nav-link:hover,
+.dark .nav-link.active {
+  color: #2997ff;
+}
+
+/* 섹션 페이드인 */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 스크롤 시 헤더 그림자 */
+#header.scrolled {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* 숙련도 바 애니메이션 */
+.skill-bar {
+  width: 0;
+  transition: width 1.2s ease-out;
+}
+.skill-bar.is-filled {
+  width: var(--level, 0%);
+}
+
+/* 프로젝트 카드 호버: transform은 .fade-in이 쓰므로 독립 속성 translate 사용 */
+.project-card {
+  transition: opacity 0.7s ease, transform 0.7s ease, translate 0.4s ease, box-shadow 0.4s ease;
+}
+.project-card:hover {
+  translate: 0 -8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+}
+.project-thumb {
+  transition: transform 0.6s ease;
+}
+.project-card:hover .project-thumb {
+  transform: scale(1.06);
+}
+
+/* 모션 축소 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in, .skill-bar, .card, .project-card, .project-thumb { transition: none; }
+  .project-card:hover { translate: none; }
+  .project-card:hover .project-thumb { transform: none; }
+  .fade-in { opacity: 1; transform: none; }
+}
